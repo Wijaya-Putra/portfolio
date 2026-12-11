@@ -2,7 +2,8 @@
 
 import { motion, type Variants } from "motion/react";
 import Link from "next/link";
-import { home, projects } from "@/content/home";
+import { home } from "@/content/home";
+import { projects } from "@/content/projects";
 import { Header } from "./header";
 import { useLang } from "./lang";
 import { Arrow, Reveal, Section, Slot, Stamp, revealProps } from "./ui";
@@ -109,16 +110,16 @@ export function Home() {
           below={
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-x-10 gap-y-14 pt-4">
               {projects.map((p, i) => (
-                <Reveal key={p.kanji} delay={(i % 2) * 0.1}>
+                <Reveal key={p.slug} delay={(i % 2) * 0.1}>
                   <motion.div whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-                    <Link href="/case" className="group flex gap-4 border border-line bg-card p-4 text-ink no-underline">
+                    <Link href={`/case/${p.slug}`} className="group flex gap-4 border border-line bg-card p-4 text-ink no-underline">
                       <div className="flex min-w-0 flex-1 flex-col gap-[18px]">
                         <div className="overflow-hidden">
                           <div className="transition-transform duration-500 group-hover:scale-[1.03]"><Slot label="Project cover" ratio="16 / 10" /></div>
                         </div>
                         <div className="flex flex-col gap-2 px-1 pb-1">
-                          <span className="text-xs tracking-[0.14em] text-muted">[CATEGORY]</span>
-                          <h3 className="m-0 font-mincho text-[26px] font-bold leading-[1.3]">[Project title]</h3>
+                          <span className="text-xs tracking-[0.14em] text-muted">{p[lang].category}</span>
+                          <h3 className="m-0 font-mincho text-[26px] font-bold leading-[1.3]">{p[lang].title}</h3>
                           <span className="inline-flex items-center gap-2 text-sm text-accent">
                             {t.viewCase}
                             <span className="transition-transform duration-300 group-hover:translate-x-1.5"><Arrow /></span>
@@ -127,8 +128,8 @@ export function Home() {
                       </div>
                       <div className="flex w-16 shrink-0 flex-col items-center justify-between gap-5 border-l border-line pl-3.5">
                         <span aria-hidden="true" className="font-mincho text-[15px] font-medium tracking-[0.35em] [writing-mode:vertical-rl]">{p.jp}</span>
-                        <Stamp char={p.kanji} rotate={p.rotate} w={p.w} h={p.h} radius={p.radius} fontSize={p.size} />
-                        <span className="text-xs tracking-[0.2em] text-muted [writing-mode:vertical-rl]">[YEAR]</span>
+                        <Stamp char={p.kanji} rotate={p.stamp.rotate} w={p.stamp.w} h={p.stamp.h} radius={p.stamp.radius} fontSize={p.stamp.size} />
+                        <span className="text-xs tracking-[0.2em] text-muted [writing-mode:vertical-rl]">{p.year}</span>
                       </div>
                     </Link>
                   </motion.div>
