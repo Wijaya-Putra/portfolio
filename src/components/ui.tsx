@@ -26,13 +26,27 @@ export function Stamp({
   return (
     <motion.span
       aria-hidden="true"
-      initial={{ opacity: 0, scale: 1.7, rotate }}
-      whileInView={{ opacity: 1, scale: [1.7, 0.94, 1], rotate }}
-      viewport={{ once: true, amount: 0.8 }}
-      transition={{ duration: 0.5, times: [0, 0.6, 1], ease: "easeOut" }}
+      initial={{ opacity: 0, scale: 1.6, rotate: rotate - 4 }}
+      whileInView={{ opacity: 1, scale: [1.6, 0.9, 1.04, 1], rotate }}
+      viewport={{ once: true, amount: 0.5 }}
+      // Appears at once, drops fast, squashes on impact, then settles: a thump.
+      transition={{
+        opacity: { duration: 0.05 },
+        rotate: { duration: 0.25, ease: "easeIn" },
+        scale: { duration: 0.6, times: [0, 0.4, 0.7, 1], ease: ["easeIn", "easeOut", "easeInOut"] },
+      }}
       style={{ width: w, height: h, borderRadius: radius }}
-      className={`box-border flex shrink-0 bg-accent p-[3px] ${className}`}
+      className={`relative box-border flex shrink-0 bg-accent p-[3px] ${className}`}
     >
+      {/* Ink ring that spreads out from the point of impact. */}
+      <motion.span
+        initial={{ opacity: 0, scale: 1 }}
+        whileInView={{ opacity: [0, 0.5, 0], scale: [1, 1, 1.7] }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.5, delay: 0.22, times: [0, 0.01, 1], ease: "easeOut" }}
+        style={{ borderRadius: "inherit" }}
+        className="pointer-events-none absolute inset-0 border-2 border-accent"
+      />
       <span
         style={{ fontSize, borderRadius: "inherit" }}
         className="flex flex-1 items-center justify-center border border-white/70 font-mincho font-bold leading-none text-white"

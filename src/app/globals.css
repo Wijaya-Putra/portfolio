@@ -41,3 +41,11 @@ body {
   font-family: var(--font-sans);
   line-height: 1.7;
 }
+
+/* Hide the scrollbar; scrolling still works. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
