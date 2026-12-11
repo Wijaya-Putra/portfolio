@@ -91,11 +91,3 @@ const ja: typeof en = {
 };
 
 export const home = { en, ja };
-
-/** Project cards: placeholders until real projects are added. */
-export const projects = [
-  { kanji: "壱", jp: "作品 壱", rotate: -7, w: 56, h: 56, radius: "5px 8px 4px 7px", size: 24 },
-  { kanji: "弐", jp: "作品 弐", rotate: 5, w: 58, h: 58, radius: "50%", size: 24 },
-  { kanji: "参", jp: "作品 参", rotate: -4, w: 46, h: 70, radius: "23px", size: 22 },
-  { kanji: "肆", jp: "作品 肆", rotate: 6, w: 56, h: 56, radius: "8px 4px 7px 5px", size: 24 },
-];
