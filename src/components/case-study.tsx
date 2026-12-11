@@ -96,7 +96,6 @@ export function CaseStudy({ slug }: { slug: string }) {
                 <Reveal key={l}>
                   <figure className="m-0 flex flex-col gap-2.5">
                     <Slot label={l} ratio="4 / 3" />
-                    <figcaption className="text-[13px] text-muted">[Caption for this image.]</figcaption>
                   </figure>
                 </Reveal>
               ))}
