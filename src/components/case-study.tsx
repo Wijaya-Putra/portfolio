@@ -52,12 +52,12 @@ export function CaseStudy({ slug }: { slug: string }) {
             <Meta k={t.mRole}>{c.role}</Meta>
             <Meta k={t.mTime}>{c.time}</Meta>
             <Meta k={t.mTools}>{proj.tools.join(", ")}</Meta>
-            <Meta k={t.mLinks}>
+            {(proj.live || proj.github) && <Meta k={t.mLinks}>
               <span className="flex flex-wrap gap-4">
                 {proj.live && <a href={proj.live} className="text-accent">{t.live}</a>}
                 {proj.github && <a href={proj.github} className="text-accent">GitHub</a>}
               </span>
-            </Meta>
+            </Meta>}
           </dl>
           <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease: "easeOut" }}>
             <Slot label="Hero image" ratio="16 / 9" />
@@ -73,16 +73,16 @@ export function CaseStudy({ slug }: { slug: string }) {
 
         <Section num="02" kanji="弐" rotate={3} tone="tint" label={t.l2} title={t.h2}>
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-px border border-line bg-line p-0">
-            {[["一", -4], ["二", 3], ["三", -2]].map(([k, r], j) => (
+            {c.goals.map((g, j) => (
               <motion.li
-                key={k}
+                key={g[0]}
                 {...revealProps}
                 transition={{ ...revealProps.transition, delay: j * 0.12 }}
                 className="flex flex-col gap-3 bg-paper p-7"
               >
-                <Stamp char={k as string} rotate={r as number} w={38} fontSize={17} radius="4px 6px 3px 5px" className="self-start" />
-                <strong className="font-mincho text-xl leading-[1.4]">{c.goals[j][0]}</strong>
-                <span className="text-[15px] text-body">{c.goals[j][1]}</span>
+                <Stamp char={"一二三四五"[j]} rotate={[-4, 3, -2, 2, -3][j]} w={38} fontSize={17} radius="4px 6px 3px 5px" className="self-start" />
+                <strong className="font-mincho text-xl leading-[1.4]">{g[0]}</strong>
+                <span className="text-[15px] text-body">{g[1]}</span>
               </motion.li>
             ))}
           </ol>
@@ -142,14 +142,14 @@ export function CaseStudy({ slug }: { slug: string }) {
           num="05" kanji="伍" rotate={-3} label={t.l5} title={t.h5}
           below={<Reveal className="pt-2"><Slot label="Final product" ratio="16 / 9" /></Reveal>}
         >
-          <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-x-10 gap-y-6">
+          {c.results.length > 0 && <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-x-10 gap-y-6">
             {c.results.map(([v, l]) => (
               <div key={l} className="flex flex-col gap-1.5 border-t border-ink pt-4">
                 <dd className="m-0 font-mincho text-[44px] font-bold leading-[1.1]">{v}</dd>
                 <dt className="text-sm text-body">{l}</dt>
               </div>
             ))}
-          </dl>
+          </dl>}
           {c.outcome && <p className={`${body} max-w-[720px]`}>{c.outcome}</p>}
         </Section>
 
