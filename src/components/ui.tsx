@@ -133,18 +133,6 @@ export function Section({
   );
 }
 
-/** Placeholder for a picture the owner will supply. */
-export function Slot({ label, ratio, className = "" }: { label: string; ratio: string; className?: string }) {
-  return (
-    <div
-      style={{ aspectRatio: ratio }}
-      className={`flex w-full items-center justify-center bg-slot text-[13px] tracking-[0.08em] text-muted ${className}`}
-    >
-      {label}
-    </div>
-  );
-}
-
 export const Arrow = ({ back = false, size = 16 }: { back?: boolean; size?: number }) => (
   <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d={back ? "M19 12H5M11 6l-6 6 6 6" : "M5 12h14M13 6l6 6-6 6"} />

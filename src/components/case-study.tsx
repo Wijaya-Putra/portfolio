@@ -6,7 +6,8 @@ import { caseStudy } from "@/content/case";
 import { projects } from "@/content/projects";
 import { Header } from "./header";
 import { useLang } from "./lang";
-import { Arrow, Reveal, Section, Slot, Stamp, revealProps } from "./ui";
+import { Frame, ZoomFrame } from "./picture";
+import { Arrow, Reveal, Section, Stamp, revealProps } from "./ui";
 
 const label = "text-xs uppercase tracking-[0.14em] text-muted";
 const body = "m-0 text-[17px] leading-[1.85] text-body";
@@ -60,7 +61,7 @@ export function CaseStudy({ slug }: { slug: string }) {
             </Meta>}
           </dl>
           <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease: "easeOut" }}>
-            <Slot label="Hero image" ratio="16 / 9" />
+            <ZoomFrame key={slug} picture={proj.hero} ratio="16 / 9" sizes="(min-width: 1200px) 1104px, 92vw" preload />
           </motion.div>
         </section>
 
@@ -91,12 +92,10 @@ export function CaseStudy({ slug }: { slug: string }) {
         <Section
           num="03" kanji="参" rotate={-2} label={t.l3} title={t.h3}
           below={
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
-              {[["Early sketch or flow"], ["Wireframe or screen"]].map(([l]) => (
-                <Reveal key={l}>
-                  <figure className="m-0 flex flex-col gap-2.5">
-                    <Slot label={l} ratio="4 / 3" />
-                  </figure>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
+              {proj.process.map((pic) => (
+                <Reveal key={pic.en}>
+                  <ZoomFrame picture={pic} ratio={proj.process.length > 1 ? "4 / 3" : "16 / 9"} sizes={proj.process.length > 1 ? "(min-width: 1200px) 540px, 92vw" : "(min-width: 1200px) 1104px, 92vw"} />
                 </Reveal>
               ))}
             </div>
@@ -138,9 +137,11 @@ export function CaseStudy({ slug }: { slug: string }) {
           )}
         </Section>
 
+        {/* Hidden for now on Rep & Plate: it has no outcome data yet. Add results, outcome or final in projects.ts to show it. */}
+        {(c.results.length > 0 || c.outcome || proj.final) && (
         <Section
           num="05" kanji="伍" rotate={-3} label={t.l5} title={t.h5}
-          below={<Reveal className="pt-2"><Slot label="Final product" ratio="16 / 9" /></Reveal>}
+          below={proj.final && <Reveal className="pt-2"><ZoomFrame picture={proj.final} ratio="16 / 9" sizes="(min-width: 1200px) 1104px, 92vw" /></Reveal>}
         >
           {c.results.length > 0 && <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-x-10 gap-y-6">
             {c.results.map(([v, l]) => (
@@ -152,7 +153,9 @@ export function CaseStudy({ slug }: { slug: string }) {
           </dl>}
           {c.outcome && <p className={`${body} max-w-[720px]`}>{c.outcome}</p>}
         </Section>
+        )}
 
+        {(c.quote || c.lesson) && (
         <div className="border-t border-line">
           <Section num="06" kanji="陸" rotate={2} label={t.l6} title={t.h6}>
             {c.quote && (
@@ -161,12 +164,13 @@ export function CaseStudy({ slug }: { slug: string }) {
             {c.lesson && <p className={`${body} max-w-[720px]`}>{c.lesson}</p>}
           </Section>
         </div>
+        )}
 
         <section aria-label={t.next} className="bg-tint">
           <div className="wrap flex flex-wrap items-center gap-x-12 gap-y-8 py-[clamp(56px,8vw,96px)]">
             <Link href={`/case/${next.slug}`} className="group flex min-w-0 flex-[3_1_480px] flex-wrap items-center gap-6 text-ink no-underline">
               <div className="max-w-full flex-[0_0_220px] overflow-hidden">
-                <div className="transition-transform duration-500 group-hover:scale-[1.04]"><Slot label="Next cover" ratio="16 / 10" className="!bg-[#e2ddd3]" /></div>
+                <div className="transition-transform duration-500 group-hover:scale-[1.04]"><Frame src={next.hero.src} alt="" ratio="16 / 10" sizes="220px" className="!bg-[#e2ddd3]" /></div>
               </div>
               <div className="flex flex-[1_1_200px] flex-col gap-1.5">
                 <span className={label}>{t.next}</span>

@@ -1,12 +1,15 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { home } from "@/content/home";
 import { projects } from "@/content/projects";
+import portrait from "@/images/portrait.webp";
 import { Header } from "./header";
 import { useLang } from "./lang";
-import { Arrow, Reveal, Section, Slot, Stamp, revealProps } from "./ui";
+import { Frame } from "./picture";
+import { Arrow, Reveal, Section, Stamp, revealProps } from "./ui";
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } };
 const rise: Variants = {
@@ -26,7 +29,7 @@ export function Home() {
       <Header t={t} variant="home" />
       <main>
         {/* Hero */}
-        <section aria-labelledby="hero-title" className="wrap flex flex-wrap items-center gap-[clamp(40px,6vw,88px)] pb-[clamp(56px,8vw,104px)] pt-[clamp(48px,8vw,112px)]">
+        <section aria-labelledby="hero-title" className="wrap flex overflow-x-clip flex-wrap items-center gap-[clamp(40px,6vw,88px)] pb-[clamp(56px,8vw,104px)] pt-[clamp(48px,8vw,112px)]">
           <motion.div variants={stagger} initial="hidden" animate="show" className="flex min-w-0 flex-[3_1_520px] flex-col gap-7">
             <motion.p variants={rise} className="m-0 flex items-center gap-3 text-[13px] tracking-[0.12em] text-muted">
               <motion.span aria-hidden="true" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.3, duration: 0.6 }} className="h-px w-7 origin-left bg-accent" />
@@ -51,8 +54,8 @@ export function Home() {
           <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.9, ease: "easeOut" }} className="flex min-w-0 max-w-[440px] flex-[2_1_300px] items-start gap-5">
             <p aria-hidden="true" className="m-0 font-mincho text-[15px] tracking-[0.4em] text-muted [writing-mode:vertical-rl]">デザイン と コード</p>
             <div className="relative min-w-0 flex-1">
-              <Slot label="Your portrait" ratio="4 / 5" />
-              <Stamp char="プトラ" rotate={-6} w={60} fontSize={15} radius="4px 7px 3px 6px" className="absolute -bottom-3.5 -right-3.5 [&>span]:[writing-mode:vertical-rl] [&>span]:tracking-[0.08em]" />
+              <Image src={portrait} alt={t.portraitAlt} preload sizes="(min-width: 480px) 400px, 85vw" className="block h-auto w-full" />
+              <Stamp char="プトラ" rotate={-6} w={60} fontSize={15} radius="4px 7px 3px 6px" className="!absolute -bottom-3.5 -right-3.5 [&>span]:[writing-mode:vertical-rl] [&>span]:tracking-[0.08em]" />
             </div>
           </motion.div>
         </section>
@@ -115,7 +118,7 @@ export function Home() {
                     <Link href={`/case/${p.slug}`} className="group flex gap-4 border border-line bg-card p-4 text-ink no-underline">
                       <div className="flex min-w-0 flex-1 flex-col gap-[18px]">
                         <div className="overflow-hidden">
-                          <div className="transition-transform duration-500 group-hover:scale-[1.03]"><Slot label="Project cover" ratio="16 / 10" /></div>
+                          <div className="transition-transform duration-500 group-hover:scale-[1.03]"><Frame src={p.hero.src} alt={p.hero[lang]} ratio="16 / 10" sizes="(min-width: 960px) 460px, 85vw" /></div>
                         </div>
                         <div className="flex flex-col gap-2 px-1 pb-1">
                           <span className="text-xs tracking-[0.14em] text-muted">{p[lang].category}</span>

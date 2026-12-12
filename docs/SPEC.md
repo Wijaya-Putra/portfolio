@@ -8,15 +8,15 @@ Each of the three projects has a complete case study page, in English and Japane
 
 - Pages exist at `/case/rep-plate`, `/case/jp-verb-quiz` and `/case/photo-framer`.
 - One template (`src/components/case-study.tsx`) reads `src/content/projects.ts`.
-- Text comes from the repos. Empty fields are hidden: key prompt, quote, lesson.
-- Every image is a labelled placeholder (`Slot`).
-- The home page has a portrait placeholder and a CV button with `href="#"`.
+- Text comes from the repos. Empty fields are hidden: key prompt, quote, lesson. The Reflection section is hidden until a quote or a lesson exists. The Outcome section is hidden until a project has results, an outcome or a final image.
+- Images are in `src/images`. R1, R2 and R3 are done, except the final-product image for Rep & Plate.
+- The home page has a portrait. The CV button still has `href="#"`.
 
 ## Rules
 
 1. Facts only. The owner supplies any prompt, quote, lesson or number that the repos do not show.
 2. Every text field has an English and a Japanese version.
-3. Rep & Plate has no GitHub link and no live link, because the repo is private.
+3. Rep & Plate has a GitHub link and no live link, because it is a personal Android app.
 4. A field with no data stays empty. The page hides it.
 5. Images need alt text in both languages.
 

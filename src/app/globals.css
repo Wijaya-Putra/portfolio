@@ -49,3 +49,13 @@ html {
 html::-webkit-scrollbar {
   display: none;
 }
+
+/* The page behind an open picture does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.no-save {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
