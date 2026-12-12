@@ -1,20 +1,19 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
 import { Arrow } from "./ui";
 import { type Lang, useLang } from "./lang";
 
-const NAV = [
-  ["about", "navAbout"],
-  ["skills", "navSkills"],
-  ["work", "navWork"],
-  ["experience", "navExp"],
-  ["contact", "navContact"],
+export const NAV = [
+  ["about", "navAbout", "壱"],
+  ["skills", "navSkills", "弐"],
+  ["work", "navWork", "参"],
+  ["experience", "navExp", "肆"],
+  ["contact", "navContact", "伍"],
 ] as const;
 
-type Labels = Partial<Record<(typeof NAV)[number][1] | "allWork", string>>;
+export type Labels = Partial<Record<(typeof NAV)[number][1] | "allWork", string>>;
 
 function LangSwitch() {
   const { lang, setLang } = useLang();
@@ -44,7 +43,6 @@ function LangSwitch() {
 }
 
 export function Header({ t, variant }: { t: Labels; variant: "home" | "case" }) {
-  const [open, setOpen] = useState(false);
   return (
     <motion.header
       initial={{ y: -24, opacity: 0 }}
@@ -86,51 +84,8 @@ export function Header({ t, variant }: { t: Labels; variant: "home" | "case" }) 
             </Link>
           )}
           <LangSwitch />
-          {variant === "home" && (
-            <button
-              type="button"
-              aria-label="Menu"
-              aria-expanded={open}
-              onClick={() => setOpen((o) => !o)}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-line min-[860px]:hidden"
-            >
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <motion.path animate={{ d: open ? "M6 6l12 12" : "M4 8h16" }} />
-                <motion.path animate={{ d: open ? "M18 6L6 18" : "M4 16h16" }} />
-              </svg>
-            </button>
-          )}
         </div>
       </div>
-
-      <AnimatePresence>
-        {variant === "home" && open && (
-          <motion.nav
-            aria-label="Mobile"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-line font-mincho text-[22px] min-[860px]:hidden"
-          >
-            <div className="wrap flex flex-col pb-5 pt-2">
-              {NAV.map(([id, k], i) => (
-                <motion.a
-                  key={id}
-                  href={`#${id}`}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
-                  className="border-b border-line py-3 text-ink no-underline last:border-b-0"
-                >
-                  {t[k]}
-                </motion.a>
-              ))}
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
     </motion.header>
   );
 }
