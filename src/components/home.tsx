@@ -43,8 +43,8 @@ export function Home() {
               <motion.a whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} href="#work" className={`${pill} bg-ink text-paper`}>
                 {t.ctaWork}<Arrow />
               </motion.a>
-              {/* shortcut: CV link is a placeholder, point href at /cv.pdf once the file is in /public */}
-              <motion.a whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} href="#" className={`${pill} border border-ink text-ink`}>
+              {/* To update the CV, upload a new version of the same Drive file. The link stays the same. */}
+              <motion.a whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} href="https://drive.google.com/uc?export=download&id=1llmJhPW2MOYEjAubPKgxIrrMivyWy39u" className={`${pill} border border-ink text-ink`}>
                 {t.ctaCv}
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
               </motion.a>
