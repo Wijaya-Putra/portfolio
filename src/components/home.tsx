@@ -9,6 +9,7 @@ import portrait from "@/images/portrait.webp";
 import { Header } from "./header";
 import { useLang } from "./lang";
 import { Frame } from "./picture";
+import { SectionNav } from "./section-nav";
 import { Arrow, Reveal, Section, Stamp, revealProps } from "./ui";
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } };
@@ -27,6 +28,7 @@ export function Home() {
   return (
     <div id="top" className="min-h-screen">
       <Header t={t} variant="home" />
+      <SectionNav t={t} />
       <main>
         {/* Hero */}
         <section aria-labelledby="hero-title" className="wrap flex overflow-x-clip flex-wrap items-center gap-[clamp(40px,6vw,88px)] pb-[clamp(56px,8vw,104px)] pt-[clamp(48px,8vw,112px)]">
@@ -179,7 +181,7 @@ export function Home() {
 
         {/* Contact */}
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 bg-ink text-paper">
-          <div className="wrap flex flex-col gap-10 pb-12 pt-[clamp(80px,10vw,136px)]">
+          <div className="wrap flex flex-col gap-10 pb-28 pt-[clamp(80px,10vw,136px)] min-[860px]:pb-12">
             <div className="flex flex-wrap items-start gap-x-3 gap-y-2.5">
               <Stamp char="伍" rotate={-3} />
               <span className="pt-1.5 text-xs tracking-[0.14em] text-[#b9b3a8]">05</span>
