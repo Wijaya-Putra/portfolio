@@ -37,14 +37,9 @@ const en = {
       points: ["Design UI/UX wireframes for user-friendly, on-brand interfaces.", "Test and troubleshoot the Octomate system.", "Handle daily support for Amazon Japan as a key client contact.", "Analyse operational and project data to improve team efficiency."] },
     { date: "Sept 2023 – Jan 2024", role: "Frontend Developer & UI/UX Designer Intern", org: "PT. Gila Makan Enak", place: "Jakarta",
       points: ["Designed the UX in Figma for a subsidiary's brand website.", "Built the frontend with Next.js and Tailwind CSS.", "Deployed the web app on Vercel."] },
-    { date: "Nov 2022 – Nov 2023", role: "Head of Multimedia & Design, Social Media", org: "President University Nippon Community (PUNiCo)", place: "Bekasi",
-      points: ["Coordinated weekly content for the club's social media.", "Designed graphics for club activities."] },
-    { date: "Nov 2022 – Nov 2023", role: "Head of Multimedia & Design", org: "Keluarga Mahasiswa Hindu Dharma (KMHD)", place: "Bekasi",
-      points: ["Designed graphics for the organisation's activities and social media."] },
   ],
   edu: [
     { date: "Aug 2021 – Dec 2024", school: "President University, Bekasi", detail: "Information Technology · GPA 3.91 / 4.00" },
-    { date: "Jul 2019 – Jun 2021", school: "SMAN 5 Mataram", detail: "Natural Science, Acceleration Programme · 87.36 / 100" },
   ],
 };
 
@@ -87,14 +82,9 @@ const ja: typeof en = {
       points: ["ブランドに沿った使いやすいUIのワイヤーフレームを設計", "テストを通じてOctomateシステムの不具合を調査・解決", "Amazon Japanの日常サポートを主要窓口として担当", "業務・プロジェクトデータを分析し、チームの効率化に貢献"] },
     { date: "2023年9月 – 2024年1月", role: "フロントエンド開発・UI/UXデザイン インターン", org: "PT. Gila Makan Enak", place: "ジャカルタ",
       points: ["子会社ブランドサイトのUXをFigmaで設計", "Next.jsとTailwind CSSでフロントエンドを実装", "Vercelでアプリを公開"] },
-    { date: "2022年11月 – 2023年11月", role: "マルチメディア・デザイン部門長（SNS運営）", org: "President University Nippon Community (PUNiCo)", place: "ブカシ",
-      points: ["クラブのSNSの週次コンテンツを統括", "活動告知のグラフィックを制作"] },
-    { date: "2022年11月 – 2023年11月", role: "マルチメディア・デザイン部門長", org: "Keluarga Mahasiswa Hindu Dharma (KMHD)", place: "ブカシ",
-      points: ["団体の活動やSNS向けのグラフィックを制作"] },
   ],
   edu: [
     { date: "2021年8月 – 2024年12月", school: "プレジデント大学（ブカシ）", detail: "情報技術・GPA 3.91 / 4.00" },
-    { date: "2019年7月 – 2021年6月", school: "SMAN 5 マタラム", detail: "理系・短期修了プログラム・87.36 / 100" },
   ],
 };
 
