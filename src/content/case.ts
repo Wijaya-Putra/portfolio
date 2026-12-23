@@ -1,5 +1,5 @@
 const en = {
-  allWork: "All work", work: "Work", mRole: "Role", mTime: "Timeline", mTools: "Tools", mLinks: "Links", live: "Live site",
+  allWork: "All work", work: "Work", mRole: "Role", mTime: "Timeline", mTools: "Tools", mLinks: "Links", live: "Live site", brand: "Brand guideline",
   l1: "Overview", h1: "The background",
   l2: "Goals", h2: "What it had to do",
   l3: "Process", h3: "From idea to product",
@@ -19,7 +19,7 @@ const en = {
 };
 
 const ja: typeof en = {
-  allWork: "作品一覧", work: "作品", mRole: "担当", mTime: "期間", mTools: "ツール", mLinks: "リンク", live: "公開サイト",
+  allWork: "作品一覧", work: "作品", mRole: "担当", mTime: "期間", mTools: "ツール", mLinks: "リンク", live: "公開サイト", brand: "ブランドガイドライン",
   l1: "概要", h1: "プロジェクトの背景",
   l2: "目標", h2: "求められたこと",
   l3: "プロセス", h3: "アイデアからプロダクトへ",

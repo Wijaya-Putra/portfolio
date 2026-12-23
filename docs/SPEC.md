@@ -6,7 +6,7 @@ Each of the three projects has a complete case study page, in English and Japane
 
 ## Current state
 
-- Pages exist at `/case/rep-plate`, `/case/jp-verb-quiz` and `/case/photo-framer`.
+- Pages exist at `/case/rep-plate`, `/case/dekita` and `/case/photo-framer`.
 - One template (`src/components/case-study.tsx`) reads `src/content/projects.ts`.
 - Text comes from the repos. Empty fields are hidden: key prompt, quote, lesson. The Reflection section is hidden until a quote or a lesson exists. The Outcome section is hidden until a project has results, an outcome or a final image.
 - Images are in `src/images`. R1, R2 and R3 are done, except the final-product image for Rep & Plate.

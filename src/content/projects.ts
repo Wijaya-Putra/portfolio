@@ -1,12 +1,15 @@
 import type { StaticImageData } from "next/image";
+import dekitaColour from "@/images/dekita-brand-colour.webp";
+import dekitaIdea from "@/images/dekita-brand-idea.webp";
+import dekitaLogo from "@/images/dekita-brand-logo.webp";
+import dekitaHero from "@/images/dekita-hero.webp";
+import dekitaScreen from "@/images/dekita-screen.webp";
+import dekitaWire1 from "@/images/dekita-wireframes-1.webp";
+import dekitaWire2 from "@/images/dekita-wireframes-2.webp";
+import dekitaWire3 from "@/images/dekita-wireframes-3.webp";
 import hanashiHero from "@/images/hanashi-hero.webp";
 import hanashiMemory from "@/images/hanashi-memory.webp";
 import hanashiSettings from "@/images/hanashi-settings.webp";
-import jpHero from "@/images/jp-verb-quiz-hero.webp";
-import jpScreen from "@/images/jp-verb-quiz-screen.webp";
-import jpWire1 from "@/images/jp-verb-quiz-wireframes-1.webp";
-import jpWire2 from "@/images/jp-verb-quiz-wireframes-2.webp";
-import jpWire3 from "@/images/jp-verb-quiz-wireframes-3.webp";
 import photoHero from "@/images/photo-framer-hero.webp";
 import photoScreen from "@/images/photo-framer-screen.webp";
 import photoWire from "@/images/photo-framer-wireframes.webp";
@@ -32,71 +35,75 @@ export type Picture = { src: StaticImageData; en: string; ja: string };
 export type Project = {
   slug: string; year: string; kanji: string; jp: string;
   stamp: { rotate: number; w: number; h: number; radius: string; size: number };
-  tools: string[]; live?: string; github?: string;
+  tools: string[]; live?: string; github?: string; brand?: string; // brand = link to the brand guideline
   hero: Picture; process: Picture[]; final?: Picture;
   en: ProjectCopy; ja: ProjectCopy;
 };
 
 export const projects: Project[] = [
   {
-    slug: "jp-verb-quiz", year: "2026", kanji: "壱", jp: "作品 壱",
+    slug: "dekita", year: "2026", kanji: "壱", jp: "作品 壱",
     stamp: { rotate: 5, w: 58, h: 58, radius: "50%", size: 24 },
     tools: ["AI coding tools", "Next.js", "React", "TypeScript", "Vitest", "Vercel"],
-    live: "https://jp-verb-quiz.vercel.app", github: "https://github.com/Wijaya-Putra/jp-verb-quiz",
-    hero: { src: jpHero, en: "JP Verb Quiz practice page with a correct answer and its explanation", ja: "正解と解説が表示されたJP Verb Quizの練習ページ" },
+    live: "https://dekita-verb-conjugation.vercel.app", github: "https://github.com/Wijaya-Putra/dekita",
+    brand: "https://claude.ai/artifact/BfhppPRKFmAyAcRnGcB3a4",
+    hero: { src: dekitaHero, en: "Dekita landing page with the logo, the headline “Conjugate every Form until it feels natural.” and a question to try", ja: "ロゴ、見出し「Conjugate every Form until it feels natural.」、お試し問題が並ぶDekitaのトップページ" },
     process: [
-      { src: jpWire1, en: "Wireframes of the landing page, resources and dictionary", ja: "トップページ、リソース、辞書のワイヤーフレーム" },
-      { src: jpWire2, en: "Wireframes of the practice flow: setup, question, wrong answer and score", ja: "練習の流れ（設定、出題、不正解、結果）のワイヤーフレーム" },
-      { src: jpWire3, en: "Wireframes of the reference pages for forms, particles and grammar", ja: "活用形、助詞、文法のリファレンスページのワイヤーフレーム" },
+      { src: dekitaWire1, en: "Early wireframes, under the first name JP-Verb-Quiz: the landing page, resources and dictionary", ja: "旧名称JP-Verb-Quizの頃の初期ワイヤーフレーム（トップページ、リソース、辞書）" },
+      { src: dekitaWire2, en: "Early wireframes of the practice flow: setup, question, wrong answer and score", ja: "練習の流れ（設定、出題、不正解、結果）の初期ワイヤーフレーム" },
+      { src: dekitaWire3, en: "Early wireframes of the reference pages for forms, particles and grammar", ja: "活用形、助詞、文法のリファレンスページの初期ワイヤーフレーム" },
+      { src: dekitaIdea, en: "Brand guideline, the idea: the stem 食べ stays the same and the amber ending changes", ja: "ブランドガイドラインのアイデアのページ。語幹「食べ」は変わらず、琥珀色の語尾だけが変わる" },
+      { src: dekitaLogo, en: "Brand guideline, the logo: an amber key with た beside the name Dekita, with “ta” highlighted", ja: "ブランドガイドラインのロゴのページ。「た」の琥珀色のキーと、「ta」を強調したDekitaの文字" },
+      { src: dekitaColour, en: "Brand guideline, colour: each colour beside navy and white has one job", ja: "ブランドガイドラインの配色のページ。紺と白以外の色は、それぞれ役割をひとつだけ持つ" },
     ],
-    final: { src: jpScreen, en: "JP Verb Quiz landing page", ja: "JP Verb Quizのトップページ" },
+    final: { src: dekitaScreen, en: "Dekita practice page after a wrong answer: the wrong part is marked in red, with the Accepted Answer and the rule under it", ja: "不正解のあとのDekitaの練習ページ。間違えた部分が赤で示され、正解とルールが下に表示される" },
     en: {
-      category: "WEB APP", title: "JP Verb Quiz",
-      summary: "A website where a learner drills Japanese conjugation and looks up how verbs and adjectives conjugate.",
-      role: "Extension and expansion", time: "Sep 2026 – Present",
-      context: "I used a conjugation drill for Japanese practice and wanted more verbs, more forms and more adjectives. The original site had no maintenance for over two years. I extended it.",
-      myRole: "I planned the new features, rewrote the app in React and TypeScript, and added the content, with AI.",
+      category: "WEB APP", title: "Dekita",
+      summary: "A website where a learner practises Japanese conjugation, particles and JLPT-style questions, and looks up words, forms and grammar.",
+      role: "Extension, redesign, brand identity", time: "Sep 2026 – Present",
+      context: "I used a conjugation drill for Japanese practice and wanted more verbs, more forms and more adjectives. The original site had no maintenance for over two years. I extended it, first as JP Verb Quiz. In December 2026 it became Dekita (できた), “I did it!”: a name that is itself a conjugated verb.",
+      myRole: "I planned the new features, rewrote the app in React and TypeScript, and added the content, with AI. Then I gave the site a new name, a brand identity and a design system, and redesigned every page to match.",
       goals: [
-        ["More to practise", "Thousands of words across JLPT N5 to N1, with filters for form, group and level."],
-        ["Practise on a phone", "A mobile-friendly practice page with spoken pronunciation and example sentences."],
+        ["More to practise, on any screen", "Thousands of words across JLPT N5 to N1, with filters for form, group and level, on a mobile-friendly page with spoken pronunciation and example sentences."],
         ["Correct, tested conjugation", "A conjugation engine with unit tests that does not depend on React or Next.js."],
+        ["A brand that teaches", "The stem stays, the ending changes. Navy holds still and amber marks the part to learn, in the logo and on every page."],
       ],
       steps: [
         "Used the original drill, listed what was missing, and chose to extend it.",
         "Defined terms such as Word, Form, Form Family and Quiz Pool, and recorded decisions as short ADRs.",
-        "Designed the practice flow: filters, quiz, retry of missed questions, and session summary.",
-        "Rewrote the site in Next.js, React and TypeScript, and added dictionary, grammar, forms and particles pages.",
+        "Designed the practice flow: filters, quiz, retry of missed questions, and session summary. Later turned the look into a brand guideline and a design system: logo, voice, colour, type and components.",
+        "Rewrote the site in Next.js, React and TypeScript, added dictionary, grammar, forms and particles pages, and then rebuilt every page in the Dekita design.",
         "Tested the engine with Vitest, checked content with an AI-check pass, and deployed on Vercel.",
       ],
       c1: "AI helped decide the structure: pages hold no logic, the engine is pure, and each feature has its own folder. Decisions went into ADRs.",
       c2: "AI wrote code and content in small pull requests. Content went through a script that checks it, and I reviewed the results.",
       prompt: "", promptReply: "",
-      results: [["N5–N1", "JLPT levels covered"]],
-      outcome: "The site is live on Vercel. It has a quiz, a dictionary, and pages for forms, grammar and particles.", quote: "", lesson: "",
+      results: [["33,739", "words in the dictionary"], ["526", "grammar patterns, from JLPT N5 to N1"], ["78", "forms explained"]],
+      outcome: "The site is live on Vercel under its new name and design. It has four ways to practise, a dictionary, and pages for forms, grammar and particles.", quote: "", lesson: "",
     },
     ja: {
-      category: "ウェブアプリ", title: "JP Verb Quiz",
-      summary: "日本語の活用を練習し、動詞や形容詞の活用を調べられるウェブサイトです。",
-      role: "拡張・発展", time: "2026年9月 – 現在",
-      context: "日本語学習で活用ドリルを使っていて、もっと多くの動詞、活用形、形容詞がほしいと思いました。元のサイトは2年以上更新されていなかったため、拡張しました。",
-      myRole: "AIとともに、新機能の計画、ReactとTypeScriptへの書き直し、コンテンツの追加を行いました。",
+      category: "ウェブアプリ", title: "Dekita",
+      summary: "日本語の活用、助詞、JLPT形式の問題を練習し、単語・活用形・文法を調べられるウェブサイトです。",
+      role: "拡張、リデザイン、ブランドアイデンティティ", time: "2026年9月 – 現在",
+      context: "日本語学習で活用ドリルを使っていて、もっと多くの動詞、活用形、形容詞がほしいと思いました。元のサイトは2年以上更新されていなかったため、まずJP Verb Quizという名前で拡張しました。2026年12月に「Dekita（できた）」へ改名しました。名前そのものが、活用した動詞です。",
+      myRole: "AIとともに、新機能の計画、ReactとTypeScriptへの書き直し、コンテンツの追加を行いました。その後、新しい名前、ブランドアイデンティティ、デザインシステムを整え、それに合わせて全ページをリデザインしました。",
       goals: [
-        ["練習できる量を増やす", "JLPT N5〜N1の数千語を、活用形・グループ・レベルで絞り込めるようにします。"],
-        ["スマホで練習できる", "音声読み上げと例文つきの、モバイル対応の練習ページを用意します。"],
+        ["スマホでも、もっと練習できる", "JLPT N5〜N1の数千語を、活用形・グループ・レベルで絞り込めます。音声読み上げと例文つきで、モバイルにも対応します。"],
         ["正確でテスト済みの活用", "ReactやNext.jsに依存しない、ユニットテスト済みの活用エンジンを作ります。"],
+        ["学びを伝えるブランド", "語幹は変わらず、語尾が変わる。ロゴでも各ページでも、紺は動かない部分を、琥珀色は覚える部分を示します。"],
       ],
       steps: [
         "元のドリルを使い、足りないものを整理して、拡張することに決めました。",
         "単語・活用形・活用形ファミリー・出題プールなどの用語を定義し、決定を短いADRに記録しました。",
-        "絞り込み、出題、間違えた問題の再出題、セッションのまとめという練習の流れを設計しました。",
-        "Next.js、React、TypeScriptで書き直し、辞書・文法・活用形・助詞のページを追加しました。",
+        "絞り込み、出題、間違えた問題の再出題、セッションのまとめという練習の流れを設計しました。その後、ロゴ、言葉づかい、配色、書体、コンポーネントをブランドガイドラインとデザインシステムにまとめました。",
+        "Next.js、React、TypeScriptで書き直し、辞書・文法・活用形・助詞のページを追加しました。その後、全ページをDekitaのデザインで作り直しました。",
         "Vitestでエンジンをテストし、AIチェックでコンテンツを確認して、Vercelに公開しました。",
       ],
       c1: "AIとともに構成を決めました。ページにロジックを置かず、エンジンは純粋な関数にし、機能ごとにフォルダを分けます。決定はADRに残しました。",
       c2: "AIが小さなプルリクエストでコードとコンテンツを書きました。コンテンツはチェック用スクリプトにかけ、結果を私が確認しました。",
       prompt: "", promptReply: "",
-      results: [["N5–N1", "対応するJLPTレベル"]],
-      outcome: "サイトはVercelで公開中です。クイズ、辞書、活用形・文法・助詞のページがあります。", quote: "", lesson: "",
+      results: [["33,739", "辞書の収録語数"], ["526", "文法パターン（JLPT N5〜N1）"], ["78", "解説つきの活用形"]],
+      outcome: "新しい名前とデザインで、Vercelで公開中です。4つの練習モード、辞書、活用形・文法・助詞のページがあります。", quote: "", lesson: "",
     },
   },
   {
