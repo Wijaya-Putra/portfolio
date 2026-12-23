@@ -53,10 +53,11 @@ export function CaseStudy({ slug }: { slug: string }) {
             <Meta k={t.mRole}>{c.role}</Meta>
             <Meta k={t.mTime}>{c.time}</Meta>
             <Meta k={t.mTools}>{proj.tools.join(", ")}</Meta>
-            {(proj.live || proj.github) && <Meta k={t.mLinks}>
+            {(proj.live || proj.github || proj.brand) && <Meta k={t.mLinks}>
               <span className="flex flex-wrap gap-4">
                 {proj.live && <a href={proj.live} className="text-accent">{t.live}</a>}
                 {proj.github && <a href={proj.github} className="text-accent">GitHub</a>}
+                {proj.brand && <a href={proj.brand} className="text-accent">{t.brand}</a>}
               </span>
             </Meta>}
           </dl>
